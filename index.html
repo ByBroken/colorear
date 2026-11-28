@@ -1225,7 +1225,7 @@ body.home-on #home{display:flex;animation:homeIn .35s ease-out}
 .hm-cols i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.25)}
 .hm-cta{margin-top:4px;min-height:50px;border:0;border-radius:16px;background:#fff;color:#E2456A;font-weight:900;font-size:17px;padding:0 18px;box-shadow:0 5px 14px rgba(80,20,40,.3);animation:ctaPulse 2.4s ease-in-out infinite}
 .hm-cta:active{transform:scale(.95)}
-@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 5px 14px rgba(80,20,40,.3)}50%{box-shadow:0 8px 22px rgba(80,20,40,.5),0 0 0 5px rgba(255,255,255,.4)}}
 .hm-hero.done .hm-cta{animation:none}
 .hm-streak{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
 .hm-flame{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:58px}
@@ -1295,6 +1295,104 @@ body.home-on #home{display:flex;animation:homeIn .35s ease-out}
 .rl-track{background:#f0e4d6;box-shadow:inset 0 1px 3px rgba(80,40,20,.15)}
 @media (min-width:600px){.hm-cta{align-self:flex-start;min-width:190px}}
 #tsSheet .ts-t{height:80px}#tsSheet .ts-t svg{width:40px;height:40px}
+
+/* v74 QA: colores rápidos en 2 filas, fáciles de tocar, sin scroll horizontal */
+#quickStrip{align-items:stretch;gap:8px;padding-top:6px;padding-bottom:8px}
+#qsCur{align-self:stretch;height:auto;min-height:40px;min-width:44px;flex:0 0 auto;border-radius:14px;padding:4px 6px;flex-direction:column;justify-content:center}
+#qsCur i{width:28px;height:28px}
+#qsMore{align-self:stretch;width:44px;height:auto;min-height:40px;flex:0 0 44px;border-radius:14px}
+#qsList, #qsList.fx{
+  display:grid !important;
+  grid-template-columns:repeat(var(--qs-cols, 5), minmax(0, 1fr));
+  gap:6px !important;
+  overflow:hidden !important;
+  touch-action:manipulation;
+  flex:1 1 auto;min-width:0;padding:2px 0;
+  justify-content:stretch;align-content:start;
+}
+#qsList .sw, #qsList .sw.fx{
+  flex:none !important;
+  width:auto !important;max-width:none !important;min-width:0 !important;
+  height:40px !important;min-height:40px !important;
+  aspect-ratio:auto !important;
+  border-radius:12px;
+}
+#qsList .sw.on{transform:translateY(-2px) scale(1.04)}
+@media (max-width:440px){
+  #qsCur{font-size:0;gap:0;padding:4px;min-width:40px}
+  #qsMore{width:40px;flex-basis:40px}
+}
+@media (max-width:359px){
+  #qsList .sw, #qsList .sw.fx{height:36px !important;min-height:36px !important}
+  #qsCur, #qsMore{min-width:36px}
+}
+@media (min-width:700px){
+  #qsList, #qsList.fx{grid-template-columns:repeat(var(--qs-cols, 10), minmax(44px, 52px));justify-content:start}
+}
+/* nombres de plantillas en 2 líneas, sin cortar a medias */
+.hm-feat .name,.card .name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;min-height:2.4em}
+/* 320 px: el héroe y la racha no se aprietan */
+@media (max-width:359px){
+  .hm-hero{padding:12px;gap:10px}
+  .hm-hero canvas{width:84px;height:112px}
+  .hm-info h2{font-size:18px}
+  .hm-cta{min-height:46px;font-size:16px;padding:0 12px}
+  .hm-acts{gap:5px}
+  .hm-act{min-height:78px;font-size:11px;padding:10px 2px 8px}
+  .hm-act .ic{width:40px;height:40px;border-radius:13px}
+  #tsCats .ts-l{font-size:9.5px;letter-spacing:-.2px}
+  .tb .tbl{font-size:10px}
+}
+/* iconos de herramienta: que no se recorten */
+.ts-t svg, #tsSheet .ts-t svg, #tsCats .ts-t svg{overflow:visible}
+
+
+/* v74 QA 2: huecos, pantallas bajas y escritorio */
+@media (min-width:700px){
+  #quickStrip{justify-content:flex-start;align-items:center}
+  #qsList, #qsList.fx{
+    flex:0 0 auto;width:max-content;display:grid !important;
+    grid-auto-flow:column;grid-template-columns:none !important;grid-auto-columns:48px;
+    gap:8px !important;overflow:visible !important;
+  }
+  #qsList .sw, #qsList .sw.fx{flex:none !important;width:48px !important;height:48px !important;min-height:48px !important;max-width:48px !important}
+  #qsCur,#qsMore{align-self:center;height:48px !important;min-height:48px}
+  #qsMore{width:48px;flex:0 0 48px;border-radius:14px}
+  #qsCur{flex-direction:row;min-width:auto;padding:0 10px 0 4px;font-size:11.5px;border-radius:14px}
+  #retoLiveCols{display:flex !important;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+  #retoLive .reto-sw{flex:0 0 auto;min-width:88px;max-width:140px}
+}
+@media (orientation:landscape) and (max-height:900px){
+  #retoLivePrompt{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #retoLive{padding:8px 12px;gap:4px}
+}
+
+#retoLive .reto-sw{max-width:160px}
+#retoLiveCols{justify-content:start}
+@media (max-height:700px){
+  #retoLive{padding:6px 10px;gap:2px}
+  #retoLivePrompt{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #retoLive .reto-sw{min-height:44px;padding:3px 2px}
+}
+@media (max-height:640px){
+  #retoLivePrompt,#retoLiveStatus{display:none !important}
+  #retoLiveCols{display:none !important}
+  .rl-row{min-height:36px}
+  #retoLiveDone{min-height:36px !important;padding:0 10px;font-size:14px}
+  #tsCats .ts-t,.ts-t,.ts-more{height:54px}
+  #toast{bottom:calc(env(safe-area-inset-bottom) + 56px);font-size:13px;padding:8px 12px}
+}
+@media (min-width:700px) and (max-height:860px){
+  .hm-hero{padding:12px 16px;gap:12px}
+  .hm-hero canvas{width:120px;height:160px}
+  .hm-info h2{font-size:24px}
+  .hm-sec{margin-top:12px}
+  .hm-feat{grid-auto-columns:minmax(118px,20%)}
+  #home .hm-scroll{padding-bottom:16px}
+  .hm-act{min-height:76px;padding:10px 4px 8px}
+}
+.mbtn{line-height:1.2;align-items:center}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -9266,6 +9364,9 @@ function buildQuickColors() {
   const box = $('#qsList'); box.textContent = '';
   const fx = qsFx(), list = fx ? fx.list.map((x) => x[1]) : quickPal ? quickPal.c : QUICK;
   box.classList.toggle('fx', !!fx);
+  // v74: como mucho 2 filas, chips anchos (≥40 px) y sin desplazar de lado
+  const cols = list.length <= 6 ? Math.max(1, list.length) : Math.ceil(list.length / 2);
+  box.style.setProperty('--qs-cols', String(cols));
   list.forEach((c, i) => {
     const b = document.createElement('button'); b.className = 'sw'; b.style.background = c; b.dataset.c = c;
     const nm = fx ? tt('gel.' + (fx.k === 'metal' ? 'm.' : 'g.') + fx.list[i][0]) : (COLOR_NAME[c] || c);
