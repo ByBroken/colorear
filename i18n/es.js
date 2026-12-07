@@ -1269,5 +1269,16 @@ window.COLOREAR_I18N["es"] = {
 "celeb.share": "Compartir mi dibujo",
 "celeb.home": "Ir al inicio",
 "home.streak.1": "1 día",
-"celeb.streak.1": "1 día de racha"
+"celeb.streak.1": "1 día de racha",
+"tab.options": "Opciones",
+"more.layers": "Capas",
+"more.layers.sub": "hojas transparentes",
+"more.zoom": "Acercar",
+"more.zoom.sub": "o pellizca la hoja",
+"more.pan": "Mover la hoja",
+"more.pan.sub": "con la mano",
+"theme.title": "Apariencia",
+"theme.auto": "Automático",
+"theme.light": "Claro",
+"theme.dark": "Oscuro"
 };

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Colorear</title>
 <meta name="description" content="Crea dibujos para colorear, sube fotos de tus libros y coloréalos con crayón, marcadores (acrílico, acuarela, alcohol), degradados y difuminado. Funciona sin internet.">
-<meta name="theme-color" content="#FF6F61">
+<meta name="theme-color" content="#FF6F61" id="metaTheme">
+<meta name="color-scheme" content="light dark">
+<style>html.dark,html.dark body{background:#15111e}</style>
+<script>(function(){try{var p=localStorage.getItem('colorear.tema');var d=p==='dark'||((p!=='light')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';document.getElementById('metaTheme').setAttribute('content','#1e1929');}}catch(e){}})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1394,6 +1397,116 @@ body.home-on #home{display:flex;animation:homeIn .35s ease-out}
 .mbtn{line-height:1.2;align-items:center}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===================== v75: lienzo grande =====================
+   Barra de arriba delgada + una barra de abajo compacta (colores y herramientas); lo demás sale en hojas que se cierran.
+   La hoja de dibujo usa casi toda la pantalla. */
+@media not all and (orientation:landscape) and (max-height:560px){
+  body{grid-template-rows:auto minmax(0,1fr) auto auto}
+  header.top{grid-row:1;padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px}
+  #stage{grid-row:2;padding:2px}
+  #retoLive{grid-row:2}
+  #quickStrip{grid-row:3}
+  #toolDock{grid-row:4}
+}
+@media (max-width:699px){
+  header.top .ib{width:40px;height:40px;border-radius:12px}
+  header.top .ib svg{width:22px;height:22px}
+  header .seg{padding:3px;border-radius:13px}
+  header .seg button{height:32px;font-size:14px}
+}
+#tabBar{display:none!important}
+#quickStrip{display:flex!important;align-items:center;gap:6px;padding:6px calc(env(safe-area-inset-right) + 10px) 2px calc(env(safe-area-inset-left) + 10px);
+  background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 -3px 14px rgba(80,40,20,.10);position:relative;z-index:3}
+#qsCur{display:none!important}
+#quickStrip #tbSize{flex:0 0 38px;width:38px;min-width:38px;height:38px;padding:0;border-radius:50%;background:#f1eaf7;display:flex;align-items:center;justify-content:center;box-shadow:none}
+#quickStrip #tbSize .tbl{display:none}
+#quickStrip #tbSize .tbi{height:auto;display:flex;align-items:center;justify-content:center;width:22px;height:22px}
+#quickStrip #tbSize .tbdot{box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),0 0 0 1.5px #fff}
+#quickStrip #tbSize.on{background:var(--sel);box-shadow:inset 0 0 0 2px var(--accent)}
+#qsList,#qsList.fx{display:flex!important;flex-wrap:wrap;align-content:flex-start;justify-content:space-between;grid-template-columns:none!important;
+  gap:16px 6px!important;height:40px;overflow:hidden!important;padding:4px 4px!important;flex:1 1 auto;min-width:0}
+#qsList .sw,#qsList .sw.fx{flex:0 0 30px!important;width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;border-radius:50%!important;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(80,40,20,.2)}
+#qsList .sw.on,#qsList .sw.fx.on{transform:none;box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--ink)}
+#qsMore{flex:0 0 36px!important;width:36px!important;height:36px!important;min-height:36px!important;border-radius:50%!important;align-self:center}
+#toolDock{border-top:0}
+#toolStrip{padding:3px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 8px);gap:4px;align-items:stretch}
+#tsCats{gap:4px!important;padding:0!important}
+#tsCats .ts-t{height:52px;border-radius:14px;padding:4px 1px 3px;gap:2px}
+#tsCats .ts-t svg,#tsCats .ts-t .gk{width:25px;height:25px}
+#tsCats .ts-l{font-size:10px;letter-spacing:-.2px}
+#toolStrip #tbMore{flex:0 0 52px;width:52px;min-width:0;height:52px;padding:4px 1px 3px;border-radius:14px;background:#f1eaf7;color:var(--accent2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:none}
+#toolStrip #tbMore .tbi{height:25px;display:flex;align-items:center;justify-content:center}
+#toolStrip #tbMore svg{width:24px;height:24px;color:var(--accent2)}
+#toolStrip #tbMore .tbl{font-size:10px;font-weight:700;letter-spacing:-.2px;color:var(--muted)}
+#toolStrip #tbMore.on{background:var(--sel);box-shadow:inset 0 0 0 2px var(--accent)}
+@media (max-width:359px){ #quickStrip{gap:4px;padding-left:6px;padding-right:6px} #tsCats .ts-l,#toolStrip #tbMore .tbl{font-size:9px} #toolStrip #tbMore{flex-basis:44px;width:44px} #qsList .sw,#qsList .sw.fx{flex-basis:28px!important;width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important} }
+@media (min-width:700px){
+  #quickStrip{padding-left:max(14px,calc((100% - 760px)/2));padding-right:max(14px,calc((100% - 760px)/2));padding-top:8px;gap:10px}
+  #toolStrip{width:min(100%,760px);margin:0 auto}
+  #tsCats .ts-t,#toolStrip #tbMore{height:64px}
+  #tsCats .ts-l,#toolStrip #tbMore .tbl{font-size:12px}
+  #tsCats .ts-t svg,#tsCats .ts-t .gk{width:30px;height:30px}
+  #toolStrip #tbMore{flex-basis:70px;width:70px}
+  #quickStrip #tbSize{flex-basis:46px;width:46px;height:46px}
+  #qsList,#qsList.fx{height:50px;justify-content:flex-start;gap:0 12px!important}
+  #qsList .sw,#qsList .sw.fx{flex-basis:38px!important;width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important}
+  #qsMore{flex-basis:44px!important;width:44px!important;height:44px!important;min-height:44px!important}
+}
+/* pantallas altas: sobra alto (la hoja está limitada por el ancho), así que la barra de abajo se hace más cómoda */
+@media (max-width:699px) and (min-height:760px){
+  #tsCats .ts-t,#toolStrip #tbMore{height:58px}
+  #tsCats .ts-t svg,#tsCats .ts-t .gk{width:28px;height:28px}
+  #quickStrip{padding-top:8px}
+}
+@media (min-width:380px) and (max-width:699px) and (min-height:760px){
+  #qsList,#qsList.fx{height:44px;gap:20px 5px!important}
+  #qsList .sw,#qsList .sw.fx{flex-basis:32px!important;width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important}
+}
+/* zoom: solo aparece cuando acercas la hoja (y no tapa el dibujo en reposo) */
+#zoomBar{display:none}
+body.zoomed #zoomBar,body.pan-on #zoomBar{display:flex}
+#zoomBar{right:calc(env(safe-area-inset-right) + 6px);bottom:6px;padding:3px;border-radius:14px;gap:2px}
+#zoomBar .ib{width:38px;height:38px;border-radius:11px}
+#zoomBar .ib svg{width:21px;height:21px}
+#zoomPct{min-width:36px;font-size:12px}
+#viewBar{display:none!important}
+#toast{bottom:calc(env(safe-area-inset-bottom) + 132px)}
+/* panel de abajo (hoja que se cierra) */
+footer.tools{border-radius:20px 20px 16px 16px}
+body.panel-open footer.tools{box-shadow:0 -8px 30px rgba(50,25,90,.28)}
+/* reto del día: una tira delgada */
+@media not all and (orientation:landscape) and (max-height:560px){
+  #retoLive{margin:4px calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);padding:4px 8px 6px;gap:3px;border-width:1.5px;border-radius:14px}
+  #retoLive .rl-row{min-height:34px;gap:6px}
+  #retoLiveTitle{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  #retoLiveTitle::after{content:" ▾";font-size:11px;opacity:.6}
+  #retoLive.open #retoLiveTitle::after{content:" ▴"}
+  #retoLiveDone{min-height:34px!important;padding:0 14px;font-size:14px}
+  #retoLivePrompt,#retoLiveStatus{display:none!important}
+  #retoLive.open #retoLivePrompt{display:-webkit-box!important;-webkit-line-clamp:3}
+  #retoLive.open #retoLiveStatus{display:block!important}
+  .rl-meter{min-height:14px}
+  .rl-track{height:9px}
+  #retoLivePct{font-size:12px}
+  #retoLiveCols{gap:4px!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden}
+  #retoLive .reto-sw{flex-direction:row!important;min-height:36px!important;padding:2px 4px!important;font-size:12px!important;border-radius:18px!important;gap:4px!important;justify-content:center;max-width:none!important;min-width:0!important}
+  #retoLive .reto-sw i{width:20px!important;height:20px!important}
+  #retoLive .reto-sw span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+#retoLive .reto-sw{border-width:1.5px!important;padding:2px 3px!important}
+/* contraste: texto de lo seleccionado un poco más oscuro en claro */
+.seg button.on,.ts-t.on .ts-l,.tb.on .tbl{color:#C0392B}
+.ts-t.on svg{color:#C0392B}
+#toolStrip #tbMore .tbl{color:var(--accent2)}
+html.dark .seg button.on,html.dark .ts-t.on .ts-l,html.dark .tb.on .tbl,html.dark .ts-t.on svg{color:var(--accent)}
+html.dark #toolStrip #tbMore .tbl{color:var(--accent2)}
+#themeList{grid-template-columns:repeat(3,1fr)}
+#themeList button{padding:6px 2px;font-size:13px}
+@media (min-width:700px){ #retoLive{justify-self:center;width:min(calc(100% - 12px),760px);margin-left:0;margin-right:0} }
+@media (max-width:359px){ #retoLive .reto-sw{font-size:11px!important;gap:3px!important;padding:2px 3px!important} #retoLive .reto-sw i{width:16px!important;height:16px!important} #retoLiveCols{gap:3px!important} }
+@media (max-height:640px){ #retoLiveCols{display:none!important} }
 </style>
 </head>
 <body class="mode-draw">
@@ -1518,7 +1631,7 @@ body.home-on #home{display:flex;animation:homeIn .35s ease-out}
   <button class="tb" id="tbColors" data-grp="colors" aria-haspopup="dialog" aria-expanded="false" title="Colores: colores rápidos, Más colores, Otro y Copiar color" aria-label="Colores"><span class="tbi"><i class="tbsw"></i></span><span class="tbl">Colores</span></button>
   <button class="tb" id="tbSize" data-grp="size" aria-haspopup="dialog" aria-expanded="false" title="Tamaño de la punta: de Detalle a Gruesa" aria-label="Tamaño"><span class="tbi"><i class="tbdot"></i></span><span class="tbl">Tamaño</span></button>
   <button class="tb" id="layersBtn" title="Capas: pinta en hojas transparentes, una encima de otra" aria-label="Capas" aria-haspopup="dialog" aria-expanded="false"><span class="tbi"><svg><use href="#i-layers"/></svg></span><span class="tbl">Capas</span><span class="lcount" hidden></span></button>
-  <button class="tb" id="tbMore" data-grp="more" aria-haspopup="dialog" aria-expanded="false" title="Más: añadir stickers y texto, limpiar la hoja, ocultar botones" aria-label="Más opciones"><span class="tbi"><svg><use href="#i-grip"/></svg></span><span class="tbl">Más</span></button>
+  <button class="tb" id="tbMore" data-grp="more" aria-haspopup="dialog" aria-expanded="false" title="Más: añadir stickers y texto, limpiar la hoja, ocultar botones" aria-label="Más opciones"><span class="tbi"><svg><use href="#i-grip"/></svg></span><span class="tbl" data-i18n="tab.options">Opciones</span></button>
 </nav>
 </div>
 <div id="tsSheetBg" hidden></div>
@@ -1721,6 +1834,9 @@ body.home-on #home{display:flex;animation:homeIn .35s ease-out}
       <button class="mbtn" id="addBtn" aria-label="Añadir stickers, texto o figuras" title="Añadir stickers, texto o figuras"><svg><use href="#i-plus"/></svg><div>Añadir<small>stickers, texto…</small></div></button>
       <button class="mbtn danger" id="btnClear" title="Borrar todo lo de la hoja (puedes deshacer)"><svg><use href="#i-trash"/></svg><div>Limpiar<small>borra la hoja</small></div></button>
       <button class="mbtn" id="moreHide" title="Ocultar botones: la hoja usa casi toda la pantalla" aria-label="Ocultar botones (pantalla completa)"><svg><use href="#i-full"/></svg><div>Ocultar botones<small>pantalla completa</small></div></button>
+      <button class="mbtn" id="moreLayers"><svg><use href="#i-layers"/></svg><div data-i18n="more.layers">Capas<small data-i18n="more.layers.sub">hojas transparentes</small></div></button>
+      <button class="mbtn" id="moreZoom"><svg><use href="#i-plus"/></svg><div data-i18n="more.zoom">Acercar<small data-i18n="more.zoom.sub">o pellizca la hoja</small></div></button>
+      <button class="mbtn" id="morePan"><svg><use href="#i-hand"/></svg><div data-i18n="more.pan">Mover la hoja<small data-i18n="more.pan.sub">con la mano</small></div></button>
       <button class="mbtn" id="moreMenu" title="Menú: guardar, plantillas, fotos y más" aria-label="Menú"><svg><use href="#i-menu"/></svg><div>Menú<small>guardar, plantillas…</small></div></button>
       <button class="mbtn" id="moreVideo" title="Video del proceso: un video corto de cómo pintaste"><svg><use href="#i-video"/></svg><div>Video del proceso<small>para compartir</small></div></button>
       <button class="mbtn" id="moreReto" title="Reto del día: una plantilla y colores nuevos cada día"><svg><use href="#i-target"/></svg><div>Reto del día<small>uno nuevo cada día</small></div></button>
@@ -2032,6 +2148,12 @@ body.home-on #home{display:flex;animation:homeIn .35s ease-out}
           <button data-lang="es" lang="es">Español</button><button data-lang="en" lang="en">English</button><button data-lang="pt-BR" lang="pt-BR">Português</button><button data-lang="fr" lang="fr">Français</button>
         </div>
       </div>
+      <div class="langbox" role="group" aria-labelledby="themeLbl">
+        <div class="langlbl" id="themeLbl"><span aria-hidden="true">🌓</span> <span data-i18n="theme.title">Apariencia</span></div>
+        <div class="langs" id="themeList">
+          <button data-theme="auto" data-i18n="theme.auto">Automático</button><button data-theme="light" data-i18n="theme.light">Claro</button><button data-theme="dark" data-i18n="theme.dark">Oscuro</button>
+        </div>
+      </div>
       <div class="menu-foot">
         <span id="versionText">Colorear · Versión 3.7</span>
         <a href="privacidad.html" target="_blank" rel="noopener" id="mPrivacy">Política de privacidad</a>
@@ -2340,7 +2462,7 @@ setDocLang(); translateStatic();
 /* Colorear v3.3: crea dibujos para colorear, sube fotos de tus libros y coloréalos
    (lápiz y marcador de colores, crayón, marcadores acrílico / de agua / de alcohol, degradados, difuminar, copiar color,
    capas, ocultar botones, punta Detalle y rueda de colores con opacidad) */
-const APP_VERSION = '3.21';
+const APP_VERSION = '3.22';
 const PORTRAIT = [1200, 1600], LANDSCAPE = [1600, 1200];
 let W = 1200, H = 1600;                       // tamaño de la hoja (px internos); vertical u horizontal
 /* Grosores en píxeles de la hoja (1200×1600). "Súper fina" (xs) y "Detalle" (xxs) no son fijas: se calculan
@@ -2622,7 +2744,7 @@ function layout() {
   if (aw <= 0 || ah <= 0) return;
   let s = Math.min(aw / W, ah / H);
   // Si los botones flotantes de abajo (Añadir y zoom) taparían la parte baja de la hoja, achicarla un poco (hasta 10 %)
-  const barH = state.uiHidden ? 0 : 60, spare0 = ah - H * s;
+  const barH = 0, spare0 = ah - H * s;   // v75: los botones de zoom ya no tapan la hoja (solo salen al acercar)
   if (spare0 < barH) {
     const addW = ($('#addBtn').offsetWidth || 0) + 12, zW = ($('#zoomBar').offsetWidth || 0) + 12;
     const bx0 = pl + (aw - W * s) / 2;
@@ -2652,6 +2774,7 @@ function applyView() {
   paper.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.z})`;
   if (lineVec) vecSchedule(180);    // 4.5: las líneas nítidas se vuelven a dibujar al terminar de mover / acercar
   $('#zoomPct').textContent = Math.round(view.z * 100) + '%';
+  document.body.classList.toggle('zoomed', view.z > 1.001);
   $('#zoomOut').disabled = view.z <= 1.001; $('#zoomFit').disabled = view.z <= 1.001; $('#zoomIn').disabled = view.z >= ZMAX - 0.001;
   if (objs.length) renderObjs();
 }
@@ -3305,7 +3428,7 @@ $('#zoomFit').onclick = zoomFit;
 function setPanTool(on) {
   if (on) setPicking(false);
   state.panTool = on;
-  $('#toolPan').classList.toggle('on', on);
+  $('#toolPan').classList.toggle('on', on); document.body.classList.toggle('pan-on', on);
   stage.classList.toggle('pan-tool', on || spaceDown);
 }
 $('#toolPan').onclick = () => setPanTool(!state.panTool);
@@ -6050,10 +6173,12 @@ function renderLayersUI() {
   const full = paint.length >= MAX_LAYERS;
   $('#lyrAdd').disabled = full; $('#lyrAdd').textContent = full ? tt('layers.max', { n: MAX_LAYERS }) : tt('layers.add');
 }
+const layersAnchor = () => { const b = $('#layersBtn'); return b.getClientRects().length ? b : $('#tbMore'); };
 function openLayers() {
   flattenObjs(); setPicking(false);
-  showPop('layersPop', $('#layersBtn')); renderLayersUI();
-  showPop('layersPop', $('#layersBtn'));      // otra vez, ya con su tamaño real
+  const anc = layersAnchor();
+  showPop('layersPop', anc); renderLayersUI();
+  showPop('layersPop', anc);      // otra vez, ya con su tamaño real
   $('#layersBtn').classList.add('on'); $('#layersBtn').setAttribute('aria-expanded', 'true');
 }
 $('#layersBtn').onclick = () => { hidePanel(); if (layersOpen()) hidePop(); else openLayers(); };
@@ -6078,13 +6203,14 @@ $('#lyrOp').addEventListener('change', (e) => { setLayerOpacity(paintTarget(), +
 let openGrp = null;
 const GRP_TAB = { tools: 'tbTools', colors: 'tbColors', size: 'tbSize', more: 'tbMore' };
 function placePanel() {
-  const p = $('#panel'), bar = $('#tabBar').getBoundingClientRect(), strip = $('#quickStrip').getBoundingClientRect();
-  const vw = innerWidth, vh = innerHeight, w = Math.min(bar.width - (vw < 400 ? 4 : 8), 620);
-  const tab = openGrp && $('#' + GRP_TAB[openGrp]).getBoundingClientRect();
-  const m = vw < 400 ? 2 : 4, left = clamp(tab ? tab.left + tab.width / 2 - w / 2 : bar.left + m, bar.left + m, bar.right - m - w);
-  const top = Math.round(bar.bottom + 2);
-  p.style.width = w + 'px'; p.style.left = Math.round(left) + 'px'; p.style.top = top + 'px';
-  p.style.maxHeight = Math.max(160, vh - top - 10) + 'px';
+  // v75: hoja que sube desde abajo (sobre la barra de colores), no ocupa lugar fijo
+  const p = $('#panel'), qs = $('#quickStrip').getBoundingClientRect();
+  const vw = innerWidth, vh = innerHeight, side = matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+  const w = side ? Math.max(240, qs.width - 8) : Math.min(vw - 12, 640);
+  const left = side ? qs.left + 4 : Math.round((vw - w) / 2);
+  const bottom = side ? 8 : Math.max(8, Math.round(vh - qs.top + 4));
+  p.style.width = w + 'px'; p.style.left = left + 'px'; p.style.top = 'auto'; p.style.bottom = bottom + 'px';
+  p.style.maxHeight = Math.max(160, side ? vh - 16 : Math.min(vh * 0.66, vh - bottom - 56)) + 'px';
 }
 function showPanel(g) {
   hidePop(); cancelGesture();
@@ -6186,7 +6312,7 @@ $('#tsList').addEventListener('click', (e) => {
 tsBuild();
 /* 4.3: celular: 6 grupos que caben sin desplazar; al tocar un grupo sale una hoja abajo con todas sus herramientas en cuadrícula */
 const TS_PHONE_MQ = window.matchMedia ? matchMedia('(max-width: 600px)') : null;
-const tsIsPhone = () => !!(TS_PHONE_MQ && TS_PHONE_MQ.matches);
+const tsIsPhone = () => true;   // v75: en todos los tamaños, 6 grupos y hoja que se cierra (sin tira larga de lado)
 const TS_GROUPS = { draw: ['basic', 'marks', 'pencils', 'gel', 'brushes', 'more'], color: ['fill', 'marks', 'pencils', 'gel', 'brushes', 'more'] };
 function tsGroupOf(k) {
   if (k.startsWith('marker-') || ['crayon', 'acrylic', 'water', 'alcohol', 'blender0'].includes(k)) return 'marks';
@@ -6259,7 +6385,7 @@ tsCatsBuild();
 document.addEventListener('pointerdown', (e) => {
   if (!openGrp) return;
   const t = e.target;
-  if ($('#panel').contains(t) || (t.closest && (t.closest('#tabBar') || t.closest('#toolStrip') || t.closest('.pop') || t.closest('.overlay')))) return;
+  if ($('#panel').contains(t) || (t.closest && (t.closest('#tabBar') || t.closest('#quickStrip') || t.closest('#toolStrip') || t.closest('.pop') || t.closest('.overlay')))) return;
   const onPaper = stage.contains(t) && !isUI(t);
   hidePanel();
   if (onPaper) { e.stopPropagation(); e.preventDefault(); }   // tocar la hoja solo cierra el panel
@@ -6280,7 +6406,7 @@ const QUICK = ['#333333', '#FFFFFF', '#FF3B30', '#FF9500', '#FFCC00', '#34C759',
   }
 })();
 $('#qsCur').onclick = () => { if (openGrp === 'colors') hidePanel(); else showPanel('colors'); };
-$('#qsMore').onclick = () => { hidePanel(); openColorsSheet(); };
+$('#qsMore').onclick = () => { if (openGrp === 'colors') hidePanel(); else showPanel('colors'); };
 function setToolIcon(btn, ti, c) {
   if (ti.grad) { btn.innerHTML = '<span class="' + (btn.id === 'mbTool' ? 'mbgrad' : 'tbgrad') + '"></span>'; btn.firstChild.style.background = $('#gradBtn .gswatch').style.background || 'linear-gradient(#FF3B30,#FFE66D)'; return; }
   if (!btn.querySelector('use')) btn.innerHTML = '<svg><use href="#i-fill"/></svg>';
@@ -6330,7 +6456,7 @@ function refreshMini() {
   tb.setAttribute('aria-label', tt('mini.tool.aria2', { name: ti.name })); tb.title = tt('mini.tool.tip2', { name: ti.name });
   const sk = state.mode === 'draw' ? state.drawSize : state.colorSize, d = SIZE_DOT[sk] || 11, dot = $('#mbSize .mbdot');
   dot.style.width = dot.style.height = d + 'px';
-  const td = $('#tbSize .tbdot'); td.style.width = td.style.height = Math.max(3, Math.min(20, d)) + 'px'; $('#tbSize').title = tt('tab.size.now', { name: SIZE_NAMES[sk] });
+  const td = $('#tbSize .tbdot'); td.style.width = td.style.height = Math.max(3, Math.min(20, d)) + 'px'; td.style.background = fill; $('#tbSize').title = tt('tab.size.now', { name: SIZE_NAMES[sk] });
   $('#mbSize').setAttribute('aria-label', tt('mini.size.aria2', { name: SIZE_NAMES[sk] })); $('#mbSize').title = tt('mini.size.tip2', { name: SIZE_NAMES[sk] });
 }
 let insProbe = null;
@@ -10638,6 +10764,121 @@ window.__colorear = {
   pdfLimits, get islandFill() { return islandFill; }, get ZMAX() { return ZMAX; },
   PBN, pbnEnter, pbnExit, pbnTap, pbnHint, pbnFillNumber, pbnSelect, pbnPct, pbnLeft, pbnCounts, pbnSetMode, pbnRestart, pbnSample, GEL_P,
 };
+
+/* ---------- v75: barra compacta (tamaño y colores abajo, herramientas abajo, opciones en hojas) ---------- */
+(function v75Layout() {
+  $('#quickStrip').insertBefore($('#tbSize'), $('#qsCur'));      // tamaño de punta junto a los colores
+  $('#toolStrip').appendChild($('#tbMore'));                        // opciones al lado de las herramientas
+  $('#retoLiveTitle').addEventListener('click', () => $('#retoLive').classList.toggle('open'));
+  $('#moreLayers').onclick = () => { hidePanel(); if (layersOpen()) hidePop(); else openLayers(); };
+  $('#moreZoom').onclick = () => { hidePanel(); zoomBy(1.5); };
+  $('#morePan').onclick = () => { hidePanel(); setPanTool(!state.panTool); };
+})();
+
+/* ---------- v75: apariencia Automático / Claro / Oscuro ----------
+   Se sigue el tema del teléfono (prefers-color-scheme). En oscuro se oscurecen los botones y hojas; la hoja de dibujo sigue blanca.
+   Los colores oscuros se calculan a partir de la hoja de estilos (claros → oscuros, textos oscuros → claros). */
+const THEME_KEY = 'colorear.tema';
+let themePref = 'auto';
+try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark' || t === 'auto') themePref = t; } catch (_) {}
+const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+const themeIsDark = () => themePref === 'dark' || (themePref === 'auto' && !!(darkMQ && darkMQ.matches));
+const DARK_VARS = 'html.dark{--bg:#15111e;--panel:#1e1929;--ink:#efeaf8;--muted:#aaa0c2;--accent:#ff7f72;--accent2:#a9a6ff;--sel:#40242d;--line:#33293f;color-scheme:dark}'
+  + 'html.dark body{background:var(--bg);color:var(--ink)}html.dark #paper{background:#fff}html.dark .ts-t svg,html.dark .tb svg,html.dark .mbtn svg,html.dark .ib svg{filter:brightness(1.12)}';
+const DARK_SKIP = /#paper|canvas|#cv|#print|\.thumb|\bimg\b|#refUnder|^html|^:root|\.sw\b|#qsMore|#palette|\.rainbow|#neonQuick|\.recent|\.cqrow|\.gswatch|\.tbsw|\.mbsw|#tbSize \.tbdot|\.reto-sw i|#qsCur i|\.pcol|\.hm-cta/;
+function dkParse(t) {
+  let m;
+  if ((m = /^#([0-9a-f]{3,8})$/i.exec(t))) {
+    let h = m[1]; if (h.length === 3 || h.length === 4) h = h.split('').map((c) => c + c).join('');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
+  }
+  if ((m = /^rgba?\(([^)]*)\)$/i.exec(t))) {
+    const p = m[1].split(/[\s,\/]+/).filter(Boolean).map((x) => x.endsWith('%') ? parseFloat(x) * 2.55 : parseFloat(x));
+    if (p.length >= 3) return [p[0], p[1], p[2], p.length > 3 ? (isNaN(p[3]) ? 1 : p[3] > 1 ? p[3] / 255 : p[3]) : 1];
+  }
+  return null;
+}
+function dkHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, s = 0;
+  if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = ((h * 60) + 360) % 360; }
+  return [h, s, l];
+}
+function dkMap(tok, kind) {
+  const c = dkParse(tok); if (!c) return tok;
+  const [h, s, l] = dkHsl(c[0], c[1], c[2]), a = c[3];
+  let nh, ns, nl;
+  const asBg = () => { const tint = s > 0.45 && l < 0.92; nl = 0.12 + (1 - l) * 1.25; ns = tint ? Math.min(s, 0.5) * 0.55 : 0.18; nh = tint ? h : 262; };
+  const asInk = () => { nl = Math.min(0.95, 0.93 - l * 0.6); ns = Math.min(s, 0.3); nh = h; };
+  if (kind === 'text') { if (l > 0.36) return tok; asInk(); }
+  else if (kind === 'border') { if (l >= 0.78) asBg(); else if (l < 0.36) asInk(); else return tok; }
+  else { if (l < 0.78) return tok; asBg(); }
+  return 'hsla(' + nh.toFixed(0) + ',' + (ns * 100).toFixed(0) + '%,' + (nl * 100).toFixed(1) + '%,' + (+a.toFixed(3)) + ')';
+}
+const DK_TOK = /(?<!url\()(#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b|rgba?\([^)]*\))/g;
+function dkDecls(css) {          // separa «a:b;c:d» respetando paréntesis y comillas
+  const out = []; let d = 0, q = '', cur = '';
+  for (const ch of css) {
+    if (q) { cur += ch; if (ch === q) q = ''; continue; }
+    if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+    if (ch === '(') d++; if (ch === ')') d--;
+    if (ch === ';' && d === 0) { if (cur.trim()) out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function dkRule(rule) {
+  if (rule.type === 1) {
+    const sel = rule.selectorText || '';
+    const sels = sel.split(/,(?![^()\[]*[\)\]])/).map((x) => x.trim()).filter((x) => x && !DARK_SKIP.test(x));
+    if (!sels.length) return '';
+    const decls = [];
+    for (const dcl of dkDecls(rule.style.cssText)) {
+      const m = /^([\w-]+)\s*:\s*([\s\S]+?)(\s*!important)?$/.exec(dcl); if (!m) continue;
+      const name = m[1], val = m[2];
+      let kind = null;
+      if (name === 'color') kind = 'text';
+      else if (/^background(-color|-image)?$/.test(name)) kind = 'bg';
+      else if (/^(border|outline)(-(top|right|bottom|left))?(-color)?$/.test(name)) kind = 'border';
+      if (!kind || !DK_TOK.test(val)) { DK_TOK.lastIndex = 0; continue; }
+      DK_TOK.lastIndex = 0;
+      const nv = val.replace(DK_TOK, (t) => dkMap(t, kind));
+      if (nv !== val) decls.push(name + ':' + nv + (m[3] ? '!important' : ''));
+    }
+    if (!decls.length) return '';
+    return sels.map((x) => 'html.dark ' + x).join(',') + '{' + decls.join(';') + '}';
+  }
+  if (rule.type === 4 || rule.type === 12) {       // @media / @supports
+    let inner = ''; for (const r of rule.cssRules) inner += dkRule(r);
+    if (!inner) return '';
+    if (rule.media && /print/.test(rule.media.mediaText)) return '';
+    return (rule.type === 4 ? '@media ' + rule.media.mediaText : '@supports ' + rule.conditionText) + '{' + inner + '}';
+  }
+  return '';
+}
+let darkBuilt = false;
+function buildDarkCss() {
+  if (darkBuilt) return; darkBuilt = true;
+  let css = DARK_VARS;
+  try {
+    for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (_) { continue; } if (sh.ownerNode && sh.ownerNode.id === 'darkCss') continue; for (const r of rules) css += dkRule(r); }
+  } catch (_) {}
+  const st = document.createElement('style'); st.id = 'darkCss'; st.textContent = css; document.head.appendChild(st);
+}
+function applyTheme() {
+  const d = themeIsDark();
+  if (d) buildDarkCss();
+  document.documentElement.classList.toggle('dark', d);
+  document.documentElement.style.colorScheme = d ? 'dark' : 'light';
+  const m = $('#metaTheme'); if (m) m.setAttribute('content', d ? '#1e1929' : '#FF6F61');
+  $$('#themeList [data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === themePref)));
+  try { if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar) Capacitor.Plugins.StatusBar.setStyle({ style: d ? 'DARK' : 'LIGHT' }); } catch (_) {}
+}
+function setTheme(p) { themePref = p; try { localStorage.setItem(THEME_KEY, p); } catch (_) {} applyTheme(); }
+$$('#themeList [data-theme]').forEach((b) => b.onclick = () => setTheme(b.dataset.theme));
+if (darkMQ) { const f = () => { if (themePref === 'auto') applyTheme(); }; if (darkMQ.addEventListener) darkMQ.addEventListener('change', f); else if (darkMQ.addListener) darkMQ.addListener(f); }
+applyTheme();
 </script>
 </body>
 </html>

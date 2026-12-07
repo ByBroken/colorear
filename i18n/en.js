@@ -1269,5 +1269,16 @@ window.COLOREAR_I18N["en"] = {
 "celeb.share": "Share my drawing",
 "celeb.home": "Go to home",
 "home.streak.1": "1 day",
-"celeb.streak.1": "1-day streak"
+"celeb.streak.1": "1-day streak",
+"tab.options": "Options",
+"more.layers": "Layers",
+"more.layers.sub": "transparent sheets",
+"more.zoom": "Zoom in",
+"more.zoom.sub": "or pinch the page",
+"more.pan": "Move the page",
+"more.pan.sub": "with the hand",
+"theme.title": "Appearance",
+"theme.auto": "Automatic",
+"theme.light": "Light",
+"theme.dark": "Dark"
 };
