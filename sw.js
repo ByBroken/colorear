@@ -22,6 +22,7 @@ const ARCHIVOS = [
   'fonts/DancingScript.woff2',
   'navidad-data.js',
   'cozy-data.js',
+  'notis.js',
   'icon-48.png',
   'icon-72.png',
   'icon-96.png',
