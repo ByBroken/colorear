@@ -2462,7 +2462,7 @@ setDocLang(); translateStatic();
 /* Colorear v3.3: crea dibujos para colorear, sube fotos de tus libros y coloréalos
    (lápiz y marcador de colores, crayón, marcadores acrílico / de agua / de alcohol, degradados, difuminar, copiar color,
    capas, ocultar botones, punta Detalle y rueda de colores con opacidad) */
-const APP_VERSION = '3.22';
+const APP_VERSION = '3.23';
 const PORTRAIT = [1200, 1600], LANDSCAPE = [1600, 1200];
 let W = 1200, H = 1600;                       // tamaño de la hoja (px internos); vertical u horizontal
 /* Grosores en píxeles de la hoja (1200×1600). "Súper fina" (xs) y "Detalle" (xxs) no son fijas: se calculan
@@ -5212,6 +5212,8 @@ function pbnEyeDraw(c, ex, lw) { const arc = (x, y, r) => { c.beginPath(); c.arc
   const FIX = window.TPL_FIX || {};
   // 3.20: arreglos de líneas: las rendijas blancas finas (terminan en Z) se rellenan de tinta; las rayitas abiertas cierran huecos con el grosor de la línea
   for (const t of TEMPLATES) { const fx = FIX[t.id]; if (!fx || !fx.length) continue; const o = t.draw; t.draw = (c) => { o(c); const lw = c.lineWidth; c.fillStyle = '#000'; const ex = window.__pbnEyes && t.ex; for (const d of fx) { if (ex) { const q = d.match(/-?[\d.]+/g).map(Number); let near = false; for (const [x, y, r] of ex) for (let k = 0; k + 1 < q.length; k += 2) if ((q[k] - x) ** 2 + (q[k + 1] - y) ** 2 < (r + 4) ** 2) near = true; if (near) continue; } const p = new Path2D(d); if (d.endsWith('Z')) { c.fill(p); c.lineWidth = 0.7; c.stroke(p); c.lineWidth = lw; } else c.stroke(p); } }; }
+  // v76: ojos de animales (y de Flor, Estrella, Muñeco, Corazones): borra la tinta vieja, dibuja ojo redondo y le abre el brillo blanco (no se usa en Por número, para no cambiar las zonas numeradas)
+  { const EY = window.TPL_EYES76 || {}; for (const t of TEMPLATES) { const ey = EY[t.id]; if (!ey) continue; const o = t.draw; t.draw = (c) => { o(c); if (window.__pbnEyes) return; c.save(); const TAU = Math.PI * 2; c.globalCompositeOperation = 'destination-out'; for (const e of ey) { c.beginPath(); if (e[0] === 'erase') c.arc(e[1], e[2], e[3], 0, TAU); else if (e[2] > 0 && e[7] > 0) c.ellipse(e[0], e[1], e[7], e[7] * 1.05, 0, 0, TAU); else continue; c.fill(); } c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; for (const e of ey) { if (e[0] === 'erase' || !(e[2] > 0)) continue; c.beginPath(); c.ellipse(e[0], e[1], e[2], e[3], 0, 0, TAU); c.fill(); } c.globalCompositeOperation = 'destination-out'; for (const e of ey) { if (e[0] === 'erase') continue; c.beginPath(); c.arc(e[4], e[5], e[6], 0, TAU); c.fill(); } c.restore(); }; } }
 })();
 /* «Nuevo» en las plantillas recién añadidas (hasta TPL_NEW_DAYS días o hasta que se abren) */
 const TPL_SEEN_KEY = 'colorear.tplVistos';
